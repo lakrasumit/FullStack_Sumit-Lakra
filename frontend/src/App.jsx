@@ -1,18 +1,17 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
-import Auth from './Auth.jsx';
+import Auth from '../Components/Authentication/Auth.jsx';
+import { Routes, Route} from "react-router-dom";
+import Dashboard from '../Components/Dashboard/Dashboard.jsx';
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
-    <>
-      <Auth />
-    </>
+    <Routes>
+      <Route path='/' element={<Auth/>}/>
+      <Route path="/login" element={<Auth />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+    </Routes>
   )
 }
 
-export default App
+export default App;
